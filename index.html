@@ -1,0 +1,1257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apex Motors — Complete Car Guide &amp; Showcase</title>
+  <style>
+    :root {
+      --bg: #0c0e12;
+      --bg-elevated: #141820;
+      --bg-card: #191e28;
+      --bg-card-hover: #1f2633;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.18);
+      --text: #f3f4f6;
+      --text-muted: #9ca3af;
+      --text-soft: #6b7280;
+      --accent: #f59e0b;
+      --accent-soft: rgba(245, 158, 11, 0.14);
+      --crimson: #ef4444;
+      --emerald: #10b981;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      --max-w: 1240px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Segoe UI", Inter, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at top right, rgba(245, 158, 11, 0.08), transparent 36%),
+                  radial-gradient(circle at top left, rgba(239, 68, 68, 0.06), transparent 30%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    button, input, select {
+      font: inherit;
+      color: inherit;
+    }
+
+    .container {
+      width: min(100% - 2rem, var(--max-w));
+      margin-inline: auto;
+    }
+
+    /* Header / Nav */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      background: rgba(12, 14, 18, 0.82);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.9rem 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      font-size: 0.98rem;
+    }
+
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent), var(--crimson));
+      display: grid;
+      place-items: center;
+      color: #111;
+      font-weight: 900;
+      font-size: 0.9rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.4rem;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 3.5rem 0 2.5rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4vw, 3.25rem);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+    }
+
+    .hero-copy p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      max-width: 58ch;
+      margin-bottom: 1.6rem;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.9rem;
+      max-width: 540px;
+    }
+
+    .stat-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.9rem 1rem;
+    }
+
+    .stat-box strong {
+      display: block;
+      font-size: 1.35rem;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-box span {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .hero-spotlight {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow);
+      background: var(--bg-card);
+    }
+
+    .hero-spotlight img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+    }
+
+    .spotlight-caption {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 1.15rem 1.25rem;
+      background: linear-gradient(to top, rgba(8, 10, 14, 0.94), rgba(8, 10, 14, 0.45) 70%, transparent);
+    }
+
+    .spotlight-caption small {
+      color: var(--accent);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-size: 0.72rem;
+    }
+
+    .spotlight-caption h2 {
+      font-size: 1.2rem;
+      margin-top: 0.15rem;
+    }
+
+    /* Controls Bar */
+    .controls-section {
+      padding: 1rem 0 1.75rem;
+    }
+
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .pill {
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: all 0.18s ease;
+    }
+
+    .pill:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #111318;
+      font-weight: 700;
+    }
+
+    .search-sort {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      align-items: center;
+    }
+
+    .search-input, .sort-select {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.5rem 0.85rem;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .search-input {
+      min-width: 220px;
+    }
+
+    .search-input:focus, .sort-select:focus {
+      border-color: var(--accent);
+    }
+
+    /* Cars Grid */
+    .cars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 1.5rem;
+      padding-bottom: 3rem;
+    }
+
+    .car-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+    }
+
+    .car-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-strong);
+      background: var(--bg-card-hover);
+    }
+
+    .car-media {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 16 / 9;
+      background: #090b0f;
+    }
+
+    .car-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+
+    .car-card:hover .car-media img {
+      transform: scale(1.04);
+    }
+
+    .car-badges {
+      position: absolute;
+      top: 0.8rem;
+      left: 0.8rem;
+      right: 0.8rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+    }
+
+    .badge {
+      padding: 0.28rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      backdrop-filter: blur(8px);
+      background: rgba(12, 14, 18, 0.76);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .badge-accent {
+      color: var(--accent);
+    }
+
+    .car-body {
+      padding: 1.2rem 1.25rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 0.9rem;
+    }
+
+    .car-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+
+    .car-make {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .car-title-row h3 {
+      font-size: 1.25rem;
+      line-height: 1.25;
+    }
+
+    .car-price {
+      text-align: right;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .car-price small {
+      display: block;
+      font-weight: 400;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .car-desc {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .spec-strip {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.6rem;
+      padding: 0.8rem;
+      border-radius: var(--radius-sm);
+      background: rgba(10, 12, 16, 0.55);
+      border: 1px solid var(--border);
+    }
+
+    .spec-item span {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-soft);
+    }
+
+    .spec-item strong {
+      font-size: 0.92rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .car-actions {
+      margin-top: auto;
+      display: flex;
+      gap: 0.65rem;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 0.62rem 0.9rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: transparent;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: all 0.18s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #111318;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.08);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--border-strong);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .btn-secondary.selected {
+      border-color: var(--emerald);
+      color: var(--emerald);
+      background: rgba(16, 185, 129, 0.12);
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 3rem 1.5rem;
+      border-radius: var(--radius);
+      background: var(--bg-elevated);
+      border: 1px dashed var(--border-strong);
+      color: var(--text-muted);
+    }
+
+    /* Comparison Section */
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .section-header h2 {
+      font-size: 1.65rem;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .compare-section {
+      padding: 1rem 0 3.5rem;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 640px;
+    }
+
+    th, td {
+      padding: 0.9rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.92rem;
+    }
+
+    th {
+      color: var(--text-muted);
+      font-weight: 600;
+      width: 190px;
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    thead th {
+      color: var(--text);
+      font-size: 1rem;
+      background: rgba(245, 158, 11, 0.08);
+    }
+
+    tr:last-child th, tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Automotive Guide */
+    .guide-section {
+      padding: 1rem 0 4rem;
+    }
+
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .guide-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem;
+    }
+
+    .guide-card h3 {
+      font-size: 1.08rem;
+      margin-bottom: 0.5rem;
+      color: var(--accent);
+    }
+
+    .guide-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* Modal */
+    dialog.car-modal {
+      margin: auto;
+      width: min(94vw, 820px);
+      max-height: 90vh;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      background: var(--bg-elevated);
+      color: var(--text);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.72);
+      overflow: auto;
+      padding: 0;
+    }
+
+    dialog.car-modal::backdrop {
+      background: rgba(5, 7, 10, 0.78);
+      backdrop-filter: blur(5px);
+    }
+
+    .modal-hero {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      max-height: 360px;
+      width: 100%;
+      overflow: hidden;
+      background: #090b0f;
+    }
+
+    .modal-hero img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 0.9rem;
+      right: 0.9rem;
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(12, 14, 18, 0.8);
+      color: #fff;
+      font-size: 1.25rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .modal-content {
+      padding: 1.5rem;
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    .modal-specs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 0.8rem;
+    }
+
+    .modal-spec-box {
+      padding: 0.8rem 0.9rem;
+      border-radius: var(--radius-sm);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+    }
+
+    .modal-spec-box span {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .modal-spec-box strong {
+      font-size: 0.96rem;
+    }
+
+    .highlights-list {
+      padding-left: 1.2rem;
+      color: var(--text-muted);
+      display: grid;
+      gap: 0.35rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 0;
+      color: var(--text-soft);
+      font-size: 0.88rem;
+      text-align: center;
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark">A</span>
+        <span>Apex Motors Guide</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#catalog">Cars Catalog</a>
+        <a href="#compare">Compare Specs</a>
+        <a href="#guide">Automotive Guide</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">Automotive Encyclopedia &amp; Showcase</div>
+          <h1>Iconic Cars, Real Specs, and Side-by-Side Insights</h1>
+          <p>
+            Explore flagship vehicles across track sports coupes, tri-motor electric sedans,
+            luxury flagships, Italian grand tourers, rugged 4x4s, and timeless American muscle—complete
+            with performance data, engineering highlights, and visual comparisons.
+          </p>
+          <div class="hero-stats">
+            <div class="stat-box">
+              <strong>6</strong>
+              <span>Featured Icons</span>
+            </div>
+            <div class="stat-box">
+              <strong>1,020 hp</strong>
+              <span>Peak Output</span>
+            </div>
+            <div class="stat-box">
+              <strong>1.99 s</strong>
+              <span>Fastest 0–60 mph</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-spotlight">
+          <img src="images/porsche-911-gt3.jpg" alt="Silver Porsche 911 GT3 sports coupe in showroom lighting" />
+          <div class="spotlight-caption">
+            <small>Featured Track Icon</small>
+            <h2>Porsche 911 GT3 — 9,000 RPM Naturally Aspirated Precision</h2>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="catalog" class="controls-section">
+      <div class="container">
+        <div class="controls-bar">
+          <div class="filter-pills" role="tablist" aria-label="Filter cars by category">
+            <button class="pill active" data-category="All" type="button">All</button>
+            <button class="pill" data-category="Sports" type="button">Sports</button>
+            <button class="pill" data-category="Electric" type="button">Electric</button>
+            <button class="pill" data-category="SUV" type="button">SUV</button>
+            <button class="pill" data-category="Grand Tourer" type="button">Grand Tourer</button>
+            <button class="pill" data-category="Classic" type="button">Classic</button>
+          </div>
+
+          <div class="search-sort">
+            <input
+              id="searchInput"
+              class="search-input"
+              type="search"
+              placeholder="Search make, model, engine..."
+              aria-label="Search cars"
+            />
+            <select id="sortSelect" class="sort-select" aria-label="Sort cars">
+              <option value="featured">Sort: Featured</option>
+              <option value="hp-desc">Horsepower: High to Low</option>
+              <option value="accel-asc">0–60 mph: Fastest First</option>
+              <option value="price-asc">Price: Low to High</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container">
+      <div id="carsGrid" class="cars-grid" aria-live="polite"></div>
+    </section>
+
+    <section id="compare" class="compare-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Side-by-Side Comparison</h2>
+            <p id="compareSubtitle">Select up to 3 cars with "Compare" to inspect their performance and specs together.</p>
+          </div>
+          <button id="clearCompareBtn" class="pill" type="button">Reset Selection</button>
+        </div>
+        <div id="compareContainer" class="table-wrap"></div>
+      </div>
+    </section>
+
+    <section id="guide" class="guide-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Understanding Car Specifications</h2>
+            <p>Quick reference to the key engineering numbers behind every vehicle.</p>
+          </div>
+        </div>
+        <div class="guide-grid">
+          <article class="guide-card">
+            <h3>Horsepower vs. Torque</h3>
+            <p>
+              <strong>Torque (lb-ft / Nm)</strong> is twisting force that delivers immediate low-end pull off the line.
+              <strong>Horsepower (hp)</strong> combines torque and engine speed (RPM), governing sustained acceleration and top speed.
+            </p>
+          </article>
+          <article class="guide-card">
+            <h3>Powertrain Types</h3>
+            <p>
+              <strong>ICE</strong> vehicles burn gasoline or diesel via pistons; <strong>Hybrids</strong> pair an engine with an electric motor;
+              <strong>BEVs</strong> (Battery Electric Vehicles) deliver instant torque from battery-fed motors with zero tailpipe emissions.
+            </p>
+          </article>
+          <article class="guide-card">
+            <h3>Drivetrain Layouts</h3>
+            <p>
+              <strong>RWD</strong> (Rear-Wheel Drive) favors balanced handling; <strong>FWD</strong> optimizes cabin space and efficiency;
+              <strong>AWD / 4WD</strong> sends power to all four wheels for maximum traction in rain, snow, or off-road terrain.
+            </p>
+          </article>
+          <article class="guide-card">
+            <h3>Weight &amp; Aerodynamics</h3>
+            <p>
+              Lower curb weight sharpens braking and cornering response. Active spoilers, flat underbodies, and diffusers create
+              <strong>downforce</strong> for grip at high speeds while minimizing drag.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="carModal" class="car-modal" aria-labelledby="modalTitle">
+    <div class="modal-hero">
+      <img id="modalImg" src="" alt="" />
+      <button id="modalClose" class="modal-close" type="button" aria-label="Close modal">&times;</button>
+    </div>
+    <div class="modal-content">
+      <div>
+        <div id="modalMake" class="car-make"></div>
+        <h2 id="modalTitle"></h2>
+        <p id="modalSummary" class="car-desc" style="margin-top: 0.45rem;"></p>
+      </div>
+      <div id="modalSpecs" class="modal-specs"></div>
+      <div>
+        <h3 style="font-size: 1rem; margin-bottom: 0.5rem;">Key Engineering &amp; Ownership Highlights</h3>
+        <ul id="modalHighlights" class="highlights-list"></ul>
+      </div>
+    </div>
+  </dialog>
+
+  <footer>
+    <div class="container">
+      Apex Motors Guide &mdash; Local interactive car encyclopedia &amp; visual showcase.
+    </div>
+  </footer>
+
+  <script>
+    const CARS = [
+      {
+        id: "porsche-911-gt3",
+        make: "Porsche",
+        model: "911 GT3 (992)",
+        year: 2024,
+        origin: "Germany",
+        category: "Sports",
+        price: 182900,
+        priceLabel: "$182,900",
+        hp: 502,
+        torque: "346 lb-ft",
+        accel: 3.2,
+        topSpeed: "197 mph",
+        engine: "4.0L Naturally Aspirated Flat-6",
+        transmission: "7-Speed PDK / 6-Speed Manual",
+        drivetrain: "RWD",
+        weight: "3,164 lbs",
+        fuelOrRange: "16 mpg combined",
+        image: "images/porsche-911-gt3.jpg",
+        alt: "Silver Porsche 911 GT3 sports coupe on a dark showroom floor",
+        summary: "Motorsport-derived rear-engine coupe engineered for crisp steering feel, double-wishbone front suspension, and a screaming 9,000 RPM redline.",
+        highlights: [
+          "Swan-neck rear wing and front diffuser generate significant track downforce",
+          "Motorsport-derived dry-sump flat-six with individual throttle bodies",
+          "Carbon-fiber reinforced plastic (CFRP) hood and lightweight glass options"
+        ]
+      },
+      {
+        id: "tesla-model-s-plaid",
+        make: "Tesla",
+        model: "Model S Plaid",
+        year: 2024,
+        origin: "United States",
+        category: "Electric",
+        price: 89990,
+        priceLabel: "$89,990",
+        hp: 1020,
+        torque: "1,050 lb-ft (est.)",
+        accel: 1.99,
+        topSpeed: "200 mph",
+        engine: "Tri-Motor Permanent Magnet Electric",
+        transmission: "Single-Speed Direct Drive",
+        drivetrain: "AWD (Torque Vectoring)",
+        weight: "4,776 lbs",
+        fuelOrRange: "359 miles EPA range",
+        image: "images/tesla-model-s-plaid.jpg",
+        alt: "Pearl-white Tesla Model S Plaid electric sedan at golden hour",
+        summary: "Five-passenger flagship electric liftback delivering hypercar straight-line acceleration alongside long-range highway practicality.",
+        highlights: [
+          "Carbon-sleeved electric motor rotors maintain peak power past 150 mph",
+          "0.208 drag coefficient for exceptional highway aerodynamic efficiency",
+          "Adaptive air suspension and 250 kW Supercharger peak DC fast charging"
+        ]
+      },
+      {
+        id: "range-rover-autobiography",
+        make: "Land Rover",
+        model: "Range Rover Autobiography",
+        year: 2024,
+        origin: "United Kingdom",
+        category: "SUV",
+        price: 166400,
+        priceLabel: "$166,400",
+        hp: 523,
+        torque: "553 lb-ft",
+        accel: 4.4,
+        topSpeed: "155 mph",
+        engine: "4.4L Twin-Turbo V8 Mild Hybrid",
+        transmission: "8-Speed ZF Automatic",
+        drivetrain: "AWD + Terrain Response 2",
+        weight: "5,680 lbs",
+        fuelOrRange: "18 mpg combined",
+        image: "images/range-rover-autobiography.jpg",
+        alt: "Metallic emerald-green Range Rover Autobiography parked in a stone courtyard",
+        summary: "Ultra-refined luxury SUV combining whisper-quiet semi-aniline leather cabins and active noise cancellation with genuine all-terrain capability.",
+        highlights: [
+          "All-wheel steering shrinks the turning radius for effortless city maneuvering",
+          "Electronic air suspension with Dynamic Response Pro active roll control",
+          "Up to 35.4 inches of water-wading depth and locking rear differential"
+        ]
+      },
+      {
+        id: "ferrari-roma",
+        make: "Ferrari",
+        model: "Roma",
+        year: 2024,
+        origin: "Italy",
+        category: "Grand Tourer",
+        price: 247310,
+        priceLabel: "$247,310",
+        hp: 612,
+        torque: "561 lb-ft",
+        accel: 3.3,
+        topSpeed: "199 mph",
+        engine: "3.9L Twin-Turbo V8",
+        transmission: "8-Speed Dual-Clutch F1",
+        drivetrain: "RWD",
+        weight: "3,461 lbs",
+        fuelOrRange: "19 mpg combined",
+        image: "images/ferrari-roma.jpg",
+        alt: "Rosso Corsa red Ferrari Roma grand tourer on an Italian coastal road at sunset",
+        summary: "Front-mid-engine 2+2 coupe blending sculpted 1960s Italian grand-touring elegance with modern Ferrari chassis electronics.",
+        highlights: [
+          "Three-position integrated active rear spoiler deploys seamlessly at speed",
+          "Variable Boost Management tailors torque curve across every gear",
+          "Side Slip Control 6.0 and Ferrari Dynamic Enhancer for confident cornering"
+        ]
+      },
+      {
+        id: "toyota-land-cruiser",
+        make: "Toyota",
+        model: "Land Cruiser (J250)",
+        year: 2024,
+        origin: "Japan",
+        category: "SUV",
+        price: 55950,
+        priceLabel: "$55,950",
+        hp: 326,
+        torque: "465 lb-ft",
+        accel: 7.7,
+        topSpeed: "112 mph",
+        engine: "2.4L Turbo i-FORCE MAX Hybrid",
+        transmission: "8-Speed Automatic",
+        drivetrain: "Full-Time 4WD + 2-Speed Transfer Case",
+        weight: "5,037 lbs",
+        fuelOrRange: "23 mpg combined",
+        image: "images/toyota-land-cruiser.jpg",
+        alt: "Sand-beige Toyota Land Cruiser 4x4 SUV on a mountain gravel trail",
+        summary: "Purpose-built body-on-frame expedition 4x4 engineered for durability, steep mountain trails, and dependable long-distance overland travel.",
+        highlights: [
+          "Standard center and rear locking differentials with Stabilizer Disconnect Mechanism",
+          "High-torque hybrid powertrain delivers 465 lb-ft at just 1,700 RPM",
+          "TNGA-F boxed steel ladder frame shared with Toyota's heavy-duty flagship trucks"
+        ]
+      },
+      {
+        id: "mustang-1967-fastback",
+        make: "Ford",
+        model: "Mustang GT Fastback",
+        year: 1967,
+        origin: "United States",
+        category: "Classic",
+        price: 95000,
+        priceLabel: "$95,000 (Collector Est.)",
+        hp: 320,
+        torque: "427 lb-ft",
+        accel: 6.5,
+        topSpeed: "125 mph",
+        engine: "6.4L (390 cu in) Big-Block V8",
+        transmission: "4-Speed Toploader Manual",
+        drivetrain: "RWD",
+        weight: "3,250 lbs",
+        fuelOrRange: "11 mpg (classic carbureted)",
+        image: "images/mustang-1967-fastback.jpg",
+        alt: "Dark green 1967 Ford Mustang Fastback classic muscle car on an open highway at dusk",
+        summary: "Golden-era American pony car icon renowned for its sweeping fastback roofline, mechanical purity, and unmistakable big-block V8 rumble.",
+        highlights: [
+          "First Mustang generation enlarged to accommodate big-block 390 V8 engines",
+          "Signature louvered rear quarter vents and dual exhaust valance",
+          "Enduring collector legend immortalized in cinema and motorsport history"
+        ]
+      }
+    ];
+
+    const state = {
+      category: "All",
+      search: "",
+      sort: "featured",
+      compareIds: ["porsche-911-gt3", "tesla-model-s-plaid", "ferrari-roma"]
+    };
+
+    const gridEl = document.getElementById("carsGrid");
+    const searchEl = document.getElementById("searchInput");
+    const sortEl = document.getElementById("sortSelect");
+    const compareContainer = document.getElementById("compareContainer");
+    const compareSubtitle = document.getElementById("compareSubtitle");
+    const clearCompareBtn = document.getElementById("clearCompareBtn");
+    const filterPills = document.querySelectorAll(".filter-pills .pill");
+
+    const modal = document.getElementById("carModal");
+    const modalImg = document.getElementById("modalImg");
+    const modalMake = document.getElementById("modalMake");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalSummary = document.getElementById("modalSummary");
+    const modalSpecs = document.getElementById("modalSpecs");
+    const modalHighlights = document.getElementById("modalHighlights");
+    const modalClose = document.getElementById("modalClose");
+
+    function getFilteredCars() {
+      const q = state.search.trim().toLowerCase();
+      let list = CARS.filter(car => {
+        const matchesCat = state.category === "All" || car.category === state.category;
+        const haystack = `${car.make} ${car.model} ${car.category} ${car.engine} ${car.origin} ${car.year}`.toLowerCase();
+        const matchesQuery = !q || haystack.includes(q);
+        return matchesCat && matchesQuery;
+      });
+
+      if (state.sort === "hp-desc") {
+        list = [...list].sort((a, b) => b.hp - a.hp);
+      } else if (state.sort === "accel-asc") {
+        list = [...list].sort((a, b) => a.accel - b.accel);
+      } else if (state.sort === "price-asc") {
+        list = [...list].sort((a, b) => a.price - b.price);
+      }
+      return list;
+    }
+
+    function renderCars() {
+      const cars = getFilteredCars();
+      if (!cars.length) {
+        gridEl.innerHTML = `
+          <div class="empty-state">
+            <h3>No matching cars found</h3>
+            <p>Try clearing your search filter or switching back to "All" categories.</p>
+          </div>
+        `;
+        return;
+      }
+
+      gridEl.innerHTML = cars.map(car => {
+        const isCompared = state.compareIds.includes(car.id);
+        return `
+          <article class="car-card">
+            <div class="car-media">
+              <img src="${car.image}" alt="${car.alt}" loading="lazy" />
+              <div class="car-badges">
+                <span class="badge badge-accent">${car.category}</span>
+                <span class="badge">${car.origin} &bull; ${car.year}</span>
+              </div>
+            </div>
+            <div class="car-body">
+              <div class="car-title-row">
+                <div>
+                  <div class="car-make">${car.make}</div>
+                  <h3>${car.model}</h3>
+                </div>
+                <div class="car-price">
+                  ${car.priceLabel}
+                  <small>${car.drivetrain}</small>
+                </div>
+              </div>
+              <p class="car-desc">${car.summary}</p>
+              <div class="spec-strip">
+                <div class="spec-item">
+                  <span>Horsepower</span>
+                  <strong>${car.hp.toLocaleString()} hp</strong>
+                </div>
+                <div class="spec-item">
+                  <span>0–60 mph</span>
+                  <strong>${car.accel} s</strong>
+                </div>
+                <div class="spec-item">
+                  <span>Top Speed</span>
+                  <strong>${car.topSpeed}</strong>
+                </div>
+                <div class="spec-item">
+                  <span>Powertrain</span>
+                  <strong>${car.engine.split(" ").slice(0, 3).join(" ")}</strong>
+                </div>
+              </div>
+              <div class="car-actions">
+                <button class="btn btn-primary" type="button" data-action="details" data-id="${car.id}">
+                  View Full Specs
+                </button>
+                <button class="btn btn-secondary ${isCompared ? "selected" : ""}" type="button" data-action="compare" data-id="${car.id}">
+                  ${isCompared ? "In Compare ✓" : "+ Compare"}
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderComparison() {
+      const selected = CARS.filter(c => state.compareIds.includes(c.id));
+      if (!selected.length) {
+        compareSubtitle.textContent = 'No cars selected. Click "+ Compare" on up to 3 cards above.';
+        compareContainer.innerHTML = `
+          <div style="padding: 2rem; text-align: center; color: var(--text-muted);">
+            Select cars from the catalog above to compare horsepower, acceleration, weight, and price side by side.
+          </div>
+        `;
+        return;
+      }
+
+      compareSubtitle.textContent = `Comparing ${selected.length} of 3 max selected vehicles.`;
+      const rows = [
+        ["Category", c => c.category],
+        ["Origin & Year", c => `${c.origin} (${c.year})`],
+        ["Engine / Motor", c => c.engine],
+        ["Horsepower", c => `${c.hp.toLocaleString()} hp`],
+        ["Peak Torque", c => c.torque],
+        ["0–60 mph", c => `${c.accel} s`],
+        ["Top Speed", c => c.topSpeed],
+        ["Transmission", c => c.transmission],
+        ["Drivetrain", c => c.drivetrain],
+        ["Curb Weight", c => c.weight],
+        ["Efficiency / Range", c => c.fuelOrRange],
+        ["Price", c => c.priceLabel]
+      ];
+
+      compareContainer.innerHTML = `
+        <table>
+          <thead>
+            <tr>
+              <th>Specification</th>
+              ${selected.map(c => `<th>${c.make} ${c.model}</th>`).join("")}
+            </tr>
+          </thead>
+          <tbody>
+            ${rows.map(([label, getter]) => `
+              <tr>
+                <th>${label}</th>
+                ${selected.map(c => `<td>${getter(c)}</td>`).join("")}
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function openCarModal(carId) {
+      const car = CARS.find(c => c.id === carId);
+      if (!car) return;
+
+      modalImg.src = car.image;
+      modalImg.alt = car.alt;
+      modalMake.textContent = `${car.make} • ${car.category} • ${car.origin} (${car.year})`;
+      modalTitle.textContent = car.model;
+      modalSummary.textContent = car.summary;
+
+      const detailPairs = [
+        ["Powertrain", car.engine],
+        ["Horsepower", `${car.hp.toLocaleString()} hp`],
+        ["Torque", car.torque],
+        ["0–60 mph", `${car.accel} sec`],
+        ["Top Speed", car.topSpeed],
+        ["Transmission", car.transmission],
+        ["Drivetrain", car.drivetrain],
+        ["Curb Weight", car.weight],
+        ["Efficiency / Range", car.fuelOrRange],
+        ["Price", car.priceLabel]
+      ];
+
+      modalSpecs.innerHTML = detailPairs.map(([label, val]) => `
+        <div class="modal-spec-box">
+          <span>${label}</span>
+          <strong>${val}</strong>
+        </div>
+      `).join("");
+
+      modalHighlights.innerHTML = car.highlights.map(item => `<li>${item}</li>`).join("");
+      modal.showModal();
+    }
+
+    function toggleCompare(carId) {
+      const idx = state.compareIds.indexOf(carId);
+      if (idx >= 0) {
+        state.compareIds.splice(idx, 1);
+      } else {
+        if (state.compareIds.length >= 3) {
+          state.compareIds.shift();
+        }
+        state.compareIds.push(carId);
+      }
+      renderCars();
+      renderComparison();
+    }
+
+    filterPills.forEach(pill => {
+      pill.addEventListener("click", () => {
+        filterPills.forEach(p => p.classList.remove("active"));
+        pill.classList.add("active");
+        state.category = pill.dataset.category;
+        renderCars();
+      });
+    });
+
+    searchEl.addEventListener("input", e => {
+      state.search = e.target.value;
+      renderCars();
+    });
+
+    sortEl.addEventListener("change", e => {
+      state.sort = e.target.value;
+      renderCars();
+    });
+
+    gridEl.addEventListener("click", e => {
+      const btn = e.target.closest("button[data-action]");
+      if (!btn) return;
+      const { action, id } = btn.dataset;
+      if (action === "details") openCarModal(id);
+      if (action === "compare") toggleCompare(id);
+    });
+
+    clearCompareBtn.addEventListener("click", () => {
+      state.compareIds = [];
+      renderCars();
+      renderComparison();
+    });
+
+    modalClose.addEventListener("click", () => modal.close());
+    modal.addEventListener("click", e => {
+      if (e.target === modal) modal.close();
+    });
+
+    renderCars();
+    renderComparison();
+  </script>
+</body>
+</html>
